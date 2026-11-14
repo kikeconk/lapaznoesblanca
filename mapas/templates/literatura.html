@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Literatura y memoria | La paz no es blanca</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Georgia, serif;
+            background: #f4f1eb;
+            color: #252525;
+        }
+
+        header {
+            background: #1f2a30;
+            color: white;
+            text-align: center;
+            padding: 70px 20px;
+        }
+
+        header h1 {
+            font-size: clamp(2.2rem, 6vw, 4rem);
+            margin: 0;
+        }
+
+        header p {
+            max-width: 700px;
+            margin: 20px auto 0;
+            font-size: 1.15rem;
+            line-height: 1.6;
+        }
+
+        header a {
+            display: inline-block;
+            margin-top: 25px;
+            color: white;
+            text-decoration: none;
+            border: 1px solid white;
+            padding: 10px 20px;
+        }
+
+        .introduccion {
+            max-width: 850px;
+            margin: 50px auto 20px;
+            padding: 0 25px;
+            text-align: center;
+            font-size: 1.15rem;
+            line-height: 1.8;
+        }
+
+        .galeria {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 25px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 30px;
+        }
+
+        .tarjeta {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .tarjeta img {
+            width: 100%;
+            height: 380px;
+            object-fit: contain;
+            background: #eee;
+            display: block;
+        }
+
+        .contenido {
+            padding: 25px;
+        }
+
+        .libro {
+            font-size: 1.4rem;
+            color: #7a4935;
+            margin: 0 0 8px;
+        }
+
+        .autora {
+            font-weight: bold;
+            font-size: 1.05rem;
+        }
+
+        .anio {
+            color: #777;
+            margin: 5px 0 20px;
+        }
+
+        blockquote {
+            margin: 0;
+            padding-left: 16px;
+            border-left: 3px solid #7a4935;
+            font-size: 1.05rem;
+            font-style: italic;
+            line-height: 1.7;
+        }
+
+        footer {
+            background: #1f2a30;
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+            margin-top: 50px;
+        }
+    
+
+        /* =========================================
+           IDENTIDAD VISUAL — LA PAZ NO ES BLANCA
+           ========================================= */
+
+        :root {
+            --morado: #602072;
+            --naranja: #FFBD59;
+            --texto: #252525;
+        }
+
+        /* Título principal */
+        h1 {
+            color: var(--morado);
+        }
+
+        /* Subtítulos y nombres de autoras */
+        h2, h3 {
+            color: var(--morado);
+        }
+
+        /* Años y pequeños detalles */
+        .anio,
+        .año {
+            color: #9a6410;
+            font-weight: bold;
+        }
+
+        /* Tarjetas de libros */
+        .libro,
+        .cita,
+        .tarjeta {
+            border-top: 4px solid var(--naranja);
+        }
+
+        /* Las portadas tienen un efecto sutil */
+        img {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 20px rgba(96, 32, 114, 0.20);
+        }
+
+        /* Enlaces */
+        a {
+            color: var(--morado);
+        }
+
+        a:hover {
+            color: #9a6410;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Literatura y memoria</h1>
+
+    <p>
+        Voces de diferentes culturas y geografías.
+        Libros y palabras sobre la memoria, la pérdida,
+        la soledad y la esperanza.
+    </p>
+
+    <a href="/">← Volver a los mapas</a>
+</header>
+
+<section class="introduccion">
+    <p>
+        Una colección literaria en construcción dedicada a autoras
+        y obras que nos ayudan a mirar el mundo desde otras voces
+        y otras geografías.
+    </p>
+</section>
+
+<main class="galeria">
+
+    {% for cita in citas %}
+    <article class="tarjeta">
+
+        <img
+            src="/media/{{ cita.imagen }}"
+            alt="Portada de {{ cita.libro }}"
+        >
+
+        <div class="contenido">
+            <h2 class="libro">{{ cita.libro }}</h2>
+
+            <div class="autora">
+                {{ cita.autora }}
+            </div>
+
+            <div class="anio">
+                {{ cita.anio }}
+            </div>
+
+            <blockquote>
+                «{{ cita.frase }}»
+            </blockquote>
+        </div>
+
+    </article>
+    {% endfor %}
+
+</main>
+
+<footer>
+    <p>La paz no es blanca · es de todos los colores</p>
+</footer>
+
+</body>
+</html>

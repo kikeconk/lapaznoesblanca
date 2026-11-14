@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>La paz no es blanca | Manifiesto</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f1eb;
+            color: #252525;
+            font-family: Georgia, "Times New Roman", serif;
+        }
+
+        header {
+            background: #1f2a30;
+            color: white;
+            text-align: center;
+            padding: 80px 20px 70px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: clamp(2.5rem, 7vw, 5rem);
+            letter-spacing: 2px;
+        }
+
+        .subtitulo {
+            margin-top: 15px;
+            font-size: 1.3rem;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        .autor {
+            margin-top: 35px;
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        .contenido {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 70px 30px;
+        }
+
+        .introduccion {
+            font-size: 1.35rem;
+            line-height: 1.8;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .seccion {
+            margin-bottom: 65px;
+        }
+
+        .seccion h2 {
+            font-size: 2rem;
+            color: #1f2a30;
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .seccion p {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+
+        .frase-destacada {
+            margin: 55px 0;
+            padding: 30px;
+            border-top: 2px solid #1f2a30;
+            border-bottom: 2px solid #1f2a30;
+            font-size: 1.6rem;
+            line-height: 1.6;
+            text-align: center;
+            font-style: italic;
+        }
+
+        .volver {
+            text-align: center;
+            margin-top: 70px;
+        }
+
+        .volver a {
+            display: inline-block;
+            padding: 14px 26px;
+            background: #1f2a30;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .volver a:hover {
+            opacity: 0.85;
+        }
+
+        footer {
+            background: #1f2a30;
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+            font-size: 1rem;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 60px 20px;
+            }
+
+            .contenido {
+                padding: 50px 22px;
+            }
+
+            .seccion p {
+                text-align: left;
+                font-size: 1.08rem;
+            }
+        }
+    
+        .registro-marca h3 {
+            text-align: center;
+            font-size: 1.5rem;
+            margin-top: 40px;
+        }
+
+        .documento-oficial {
+            text-align: center;
+            margin: 45px 0 20px;
+            padding: 30px;
+            background: #ffffff;
+            border-radius: 8px;
+        }
+
+        .boton-documento {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 14px 24px;
+            background: #1f2a30;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .boton-documento:hover {
+            opacity: 0.85;
+        }
+
+    
+        .colores-logo {
+            margin-top: 60px;
+        }
+
+        .colores-visual {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0 40px;
+        }
+
+        .color {
+            width: 160px;
+            height: 100px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .morado {
+            background: #602072;
+        }
+
+        .naranja {
+            background: #FFBD59;
+            color: #333;
+        }
+
+        @media (max-width: 600px) {
+            .colores-visual {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+    
+
+        /* =========================================
+           IDENTIDAD VISUAL — LA PAZ NO ES BLANCA
+           ========================================= */
+
+        :root {
+            --morado: #602072;
+            --naranja: #FFBD59;
+            --texto: #252525;
+        }
+
+        /* Títulos */
+        h1 {
+            color: var(--morado);
+        }
+
+        h2 {
+            color: var(--morado);
+            border-left: 5px solid var(--naranja);
+            padding-left: 15px;
+        }
+
+        /* Frases destacadas */
+        .frase-destacada {
+            border-left: 6px solid var(--naranja);
+            color: var(--morado);
+        }
+
+        /* Sección de los colores */
+        .colores-logo {
+            border-top: 3px solid var(--naranja);
+            padding-top: 35px;
+        }
+
+        /* Botones de documentos */
+        .boton-documento {
+            background: var(--morado);
+            color: white;
+            border: 2px solid var(--morado);
+            transition: all 0.3s ease;
+        }
+
+        .boton-documento:hover {
+            background: var(--naranja);
+            border-color: var(--naranja);
+            color: #252525;
+        }
+
+        /* Enlaces generales */
+        a {
+            color: var(--morado);
+        }
+
+        a:hover {
+            color: #9a6410;
+        }
+
+        /* Línea decorativa */
+        .seccion {
+            position: relative;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>LA PAZ NO ES BLANCA</h1>
+
+    <div class="subtitulo">
+        es de todos los colores
+    </div>
+
+    <div class="autor">
+        Iván Carroll Janer, PhD.<br>
+        Bogotá, noviembre 21 de 2021
+    </div>
+</header>
+
+
+<main class="contenido">
+
+    <section class="introduccion">
+        <p>
+            Una reflexión sobre la diversidad, las categorías con las
+            que construimos nuestra manera de ver el mundo y los
+            múltiples colores de los territorios y de quienes los habitan.
+        </p>
+    </section>
+
+
+    <section class="seccion">
+
+        <h2>¿Por qué categorizamos?</h2>
+
+        <p>
+            La historia reciente de la humanidad se ha realizado a partir
+            del uso de categorías que han ido construyendo la forma en cómo
+            nos vemos y nos percibimos los seres humanos, unos a otros, con
+            todas las diferencias y diversidades.
+        </p>
+
+        <p>
+            Esta construcción de categorizar ha sido apoyada por la forma
+            cómo funciona el cerebro y cómo la mayoría de las disciplinas
+            enseñan a pensar y cómo la mayoría de las personas aprenden a
+            comunicarse. En esta categorización que forma al ser humano por
+            medio de una educación formal se han institucionalizado las
+            distintas carreras, restando paso a la interdisciplinariedad.
+        </p>
+
+        <p>
+            La categorización, a pesar de que es una manera adecuada para
+            que el cerebro funcione y analice diversas temáticas, también
+            genera la profundización de lo dicotómico: aquello que “es” o
+            “no es”, verdadero y falso, positivo y negativo; si pertenece
+            o no pertenece a un grupo, si cabe dentro del análisis que se
+            está realizando.
+        </p>
+
+        <p>
+            Toda conversación introductoria entre dos seres humanos busca
+            encasillar y categorizar. Las preguntas iniciales como
+            ¿cuál es su nombre?, ¿qué profesión tiene? o ¿qué estudió?
+            también son formas de construir categorías.
+        </p>
+
+    </section>
+
+
+    <section class="seccion">
+
+        <h2>Las consecuencias de las categorías</h2>
+
+        <p>
+            La diversidad cultural no es ajena a esta construcción
+            dicotómica y a la categorización. Todos somos seres humanos,
+            todos tenemos derechos y obligaciones, pero históricamente esto
+            no se ha cumplido. Unos han tenido más derechos y menos
+            obligaciones, o viceversa.
+        </p>
+
+        <p>
+            El racismo se basa en estas divisiones, al igual que los odios
+            hacia otras religiones y las distinciones que pueden enorgullecer
+            o reprimir. Parte del daño que la humanidad se ha hecho a sí
+            misma nace de la manera en que nos percibimos y nos vemos unos
+            a otros.
+        </p>
+
+        <p>
+            También aprendemos categorías desde muy temprano: los colores
+            asignados a niños y niñas, las expectativas que acompañan esos
+            colores y, más profundamente, las divisiones construidas a partir
+            del color de piel.
+        </p>
+
+        <p>
+            Las consecuencias de estas divisiones han construido relaciones
+            de poder, humillación y degradación, así como ideas de
+            superioridad e inferioridad. El choque entre culturas
+            colonizadoras también profundizó separaciones de privilegios y
+            formas de vida que pudieron coexistir, pero que muchas veces
+            fueron ocultadas y sepultadas.
+        </p>
+
+        <div class="frase-destacada">
+            ¿Por qué existen estas categorías?<br>
+            ¿Por qué existe esta manera de categorizarlo todo?
+        </div>
+
+    </section>
+
+
+    <section class="seccion">
+
+        <h2>La ruptura de la categorización</h2>
+
+        <p>
+            ¿Es que acaso el cerebro no tiene otra manera de pensar y de
+            percibirnos?
+        </p>
+
+        <p>
+            La propuesta aquí presente nace de la ruptura de la
+            categorización. La paz no es blanca. No sé de qué color es,
+            pero existe una necesidad de pensar que no pertenece a un color
+            específico y que posiblemente no tiene un color definido.
+        </p>
+
+        <p>
+            Aunque la paz sea una construcción cultural opuesta a la guerra
+            y posiblemente una utopía, pensemos por un momento en la
+            eliminación de lo dicotómico y categórico. Hagamos el esfuerzo
+            de pensar que la paz no es blanca y que no pertenece a un color
+            en específico.
+        </p>
+
+    </section>
+
+
+    <section class="seccion">
+
+        <h2>Los colores del territorio</h2>
+
+        <p>
+            Esta reflexión nació mientras trabajaba durante más de un año en
+            el proyecto de investigación Colombia Sostenible con imágenes
+            satelitales en los Programas de Desarrollo con Enfoque Territorial
+            —PDET—.
+        </p>
+
+        <p>
+            Desde una mirada cenital, observando los territorios desde arriba
+            por medio de imágenes satelitales, aparecieron ante mí los
+            múltiples colores del Catatumbo, Montes de María, el Piedemonte
+            Caqueteño, el Caguán, Putumayo, Alto Patía, el norte del Cauca,
+            el Pacífico, Chocó y Urabá Antioqueño, entre otras subregiones.
+        </p>
+
+        <p>
+            Cada territorio era distinto, con sus propios antecedentes
+            históricos, pero todos hablaban de paz. Y comprendí que la paz
+            que buscaban estas poblaciones no era del color que siempre
+            habíamos imaginado.
+        </p>
+
+        <div class="frase-destacada">
+            La paz de estos territorios no es blanca.
+        </div>
+
+        <p>
+            La paz de estos territorios es verde, con todas las tonalidades
+            posibles: desde el verde más claro hasta el verde más oscuro.
+            Pero también tiene los colores de sus ríos, lagos y lagunas; aguas
+            que pueden pasar del café claro cargado de nutrientes a tonos
+            cercanos al negro por la concentración de humus y la forma en que
+            absorben la energía de la luz.
+        </p>
+
+        <p>
+            También están los colores amarillos y ocres de las vías terciarias
+            sin pavimentar, los verdes amarillentos de la deforestación y los
+            cafés oscuros de la tierra. Son territorios vivos, montañas,
+            bosques, agua y caminos que cambian constantemente.
+        </p>
+
+        <p>
+            Pensaba entonces que, en cinco o diez años, estos colores podrían
+            cambiar. Serán otros colores, pero blanco no será.
+        </p>
+
+        <div class="frase-destacada">
+            Por eso, la paz no es blanca.
+        </div>
+
+    </section>
+
+
+    <section class="seccion">
+
+        <h2>La paz es de todos</h2>
+
+        <p>
+            Mientras realizaba este trabajo también pensaba que las personas
+            que habitan estos territorios no pueden reducirse a una categoría
+            o a una estigmatización. Somos más que las etiquetas que usamos
+            para describirnos.
+        </p>
+
+        <p>
+            Somos seres humanos con los mismos derechos y obligaciones:
+            todos nosotros. El color blanco no es suficiente para definirnos,
+            no abarca nuestra diversidad étnica y cultural.
+        </p>
+
+        <p>
+            Por eso la paz no es blanca. Por lo menos no en Colombia, no en
+            este país en el que hemos nacido, crecido y que nos ha formado.
+            Una paz capaz de superar sus vicisitudes y diferencias debe
+            reconocer todos los colores que nos conforman.
+        </p>
+
+        <div class="frase-destacada">
+            La paz no borra las diferencias.<br>
+            La paz nos permite existir con todos nuestros colores.
+        </div>
+
+    </section>
+
+
+    
+    
+    <section class="seccion colores-logo">
+
+        <h2>🎨 Los colores que unen la diversidad</h2>
+
+        <div class="colores-visual">
+            <div class="color morado">
+                <span>Morado</span>
+            </div>
+            <div class="color naranja">
+                <span>Naranja</span>
+            </div>
+        </div>
+
+        <p>
+            <strong>El morado y el naranja no fueron escogidos únicamente
+            por razones estéticas.</strong> Surgieron de un proyecto
+            desarrollado con estudiantes universitarios, quienes presentaron
+            a la Fundación Poco a Poco una iniciativa para crear un logo
+            que fuera neutro y que se alejara de las categorizaciones.
+        </p>
+
+        <p>
+            La elección de estos colores representa el respeto por las
+            identidades de género, la inclusión y una posición de
+            <strong>cero tolerancia frente a las distintas formas de
+            violencia.</strong>
+        </p>
+
+        <p>
+            El morado y el naranja se convierten así en colores para unir
+            dentro de la diversidad cultural. No pretenden clasificar a las
+            personas ni establecer diferencias entre unas y otras. Por el
+            contrario, representan la posibilidad de encontrarnos, convivir
+            y construir juntos, reconociendo que nuestras diferencias también
+            forman parte de lo que somos.
+        </p>
+
+        <div class="frase-destacada">
+            La paz no es un solo color.<br>
+            La paz se construye cuando la diversidad puede existir
+            con respeto, inclusión y dignidad.
+        </div>
+
+    </section>
+
+
+<section class="seccion registro-marca">
+
+        <h2>® El camino hacia el registro de la marca</h2>
+
+        <p>
+            <strong>La paz no es blanca</strong> nació como una reflexión
+            sobre la diversidad de los territorios, las personas y las
+            múltiples maneras de construir la paz.
+        </p>
+
+        <p>
+            Con el tiempo, esta idea se transformó en un proyecto que une
+            cartografía, memoria, cultura, educación y comunicación.
+            Como parte de este proceso, la marca <strong>La paz no es blanca</strong>
+            fue registrada oficialmente para proteger y consolidar este proyecto.
+        </p>
+
+        <div class="frase-destacada">
+            GESTIONES REGISTRO DE MARCA<br>
+            LA PAZ NO ES BLANCA
+        </div>
+
+        <p>
+            La marca fue otorgada mediante la Resolución No. 15508 del
+            2 de abril de 2024 y cuenta con el certificado de registro
+            No. 752225, con vigencia hasta el 4 de abril de 2034.
+        </p>
+
+        <h3>Clases registradas</h3>
+
+        <p>
+            <strong>Clase 9:</strong> contenidos digitales, materiales
+            audiovisuales y publicaciones descargables.
+        </p>
+
+        <p>
+            <strong>Clase 16:</strong> libros, publicaciones, fotografías,
+            materiales impresos y recursos educativos.
+        </p>
+
+        <p>
+            <strong>Clase 35:</strong> campañas de sensibilización,
+            comunicación, promoción y proyectos relacionados con cuestiones
+            sociales, ambientales y culturales.
+        </p>
+
+        <p>
+            <strong>Clase 41:</strong> educación, formación, publicaciones,
+            conferencias y actividades culturales.
+        </p>
+
+        <div class="documento-oficial">
+            <p><strong>Documento oficial del registro</strong></p>
+
+            <a href="/media/documentos/resolucion.pdf"
+               target="_blank"
+               class="boton-documento">
+                📄 Consultar y descargar la Resolución
+            </a>
+
+
+            <a href="/media/documentos/Certificado_Signos.pdf"
+               target="_blank"
+               class="boton-documento">
+                🏆 Consultar y descargar el Certificado de Registro
+            </a>
+
+        </div>
+
+    </section>
+
+    <div class="volver">
+        <a href="/">← Volver al inicio</a>
+    </div>
+
+</main>
+
+
+<footer>
+    LA PAZ NO ES BLANCA · ES DE TODOS LOS COLORES
+</footer>
+
+</body>
+</html>
