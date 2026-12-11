@@ -115,7 +115,7 @@
             padding: 35px 20px;
             margin-top: 50px;
         }
-    
+
 
         /* =========================================
            IDENTIDAD VISUAL — LA PAZ NO ES BLANCA
@@ -153,12 +153,14 @@
 
         /* Las portadas tienen un efecto sutil */
         img {
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
 
-        img:hover {
-            transform: scale(1.03);
-            box-shadow: 0 8px 20px rgba(96, 32, 114, 0.20);
+        @media (hover: hover) {
+            img:hover {
+                transform: scale(1.03);
+                box-shadow: 0 8px 20px rgba(96, 32, 114, 0.20);
+            }
         }
 
         /* Enlaces */
@@ -171,9 +173,37 @@
         }
 
     </style>
+
+<style>
+.navegacion {
+    padding: 20px 25px;
+}
+
+.volver-inicio {
+    display: inline-block;
+    padding: 10px 18px;
+    background: #602072;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.volver-inicio:hover {
+    background: #FFBD59;
+    color: #252525;
+}
+</style>
+
 </head>
 
 <body>
+
+<div class="navegacion">
+    <a href="/" class="volver-inicio">🏠 Volver al inicio</a>
+</div>
+
 
 <header>
     <h1>Literatura y memoria</h1>
